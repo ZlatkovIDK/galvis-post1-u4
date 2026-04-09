@@ -46,6 +46,7 @@ function agregarTarjeta() {
     // Crear el elemento DOM y añadirlo a la galería
     const elemento = crearElementoTarjeta(nuevaTarjeta);
     galeria.appendChild(elemento);
+    actualizarContador();
 }
 // Registrar el evento del botón
 document.querySelector("#btn-agregar").addEventListener("click",
@@ -59,27 +60,64 @@ galeria.addEventListener("click", (e) => {
     // Eliminar del estado
     tarjetas = tarjetas.filter(t => t.id !== idEliminar);
     // Eliminar del DOM
-    const elementoTarjeta = galeria.querySelector(`[dataid="${idEliminar}"]`);
+    const elementoTarjeta = galeria.querySelector(`[data-id="${idEliminar}"]`);
     if (elementoTarjeta) elementoTarjeta.remove();
+    console.log(tarjetas); // opcional para verificar
+    if (elementoTarjeta) elementoTarjeta.remove();
+    actualizarContador();
 });
 
 const btnsFiltro = document.querySelectorAll(".btn-filtro");
 btnsFiltro.forEach(btn => {
     btn.addEventListener("click", () => {
-        // Resaltar el botón activo
-        btnsFiltro.forEach(b => b.classList.remove("activo"));
-        btn.classList.add("activo");
-        const categoriaFiltro = btn.dataset.categoria;
-        // Mostrar u ocultar cada tarjeta según la categoría
-        const todasLasTarjetas = galeria.querySelectorAll(".tarjeta");
-        todasLasTarjetas.forEach(tarjeta => {
-            if (categoriaFiltro === "todas") {
-                tarjeta.classList.remove("oculta");
-            } else {
-                const coincide = tarjeta.classList.contains(`categoria-
-${categoriaFiltro}`);
-                tarjeta.classList.toggle("oculta", !coincide);
-            }
-        });
+        
+        const categoriaFiltro = btn.dataset.categoria.toLowerCase();
+
+    const tarjetas = document.querySelectorAll(".tarjeta");
+
+    tarjetas.forEach(tarjeta => {
+      const clases = tarjeta.className;
+
+      if (categoriaFiltro === "todas") {
+        tarjeta.style.display = "block";
+      } else if (clases.includes(`categoria-${categoriaFiltro}`)) {
+        tarjeta.style.display = "block";
+      } else {
+        tarjeta.style.display = "none";
+      }
     });
+actualizarContador();
+  }); 
 });
+
+function actualizarContador() {
+  const tarjetasDOM = galeria.querySelectorAll(".tarjeta");
+  const mensaje = galeria.querySelector(".mensaje-vacio");
+
+  if (tarjetasDOM.length === 0) {
+    if (!mensaje) {
+      const nuevoMensaje = document.createElement("p");
+      nuevoMensaje.classList.add("mensaje-vacio");
+      nuevoMensaje.textContent = "No hay tarjetas. Crea la primera usando el formulario.";
+      galeria.appendChild(nuevoMensaje);
+    }
+  } 
+  else {
+    if (mensaje) {
+      mensaje.remove();
+    }
+  }
+
+  let contador = document.querySelector("#contador");
+
+  if (!contador) {
+    contador = document.createElement("p");
+    contador.id = "contador";
+    document.querySelector("#filtros").insertAdjacentElement("afterend", contador);
+  }
+
+  const visibles = [...tarjetasDOM].filter(t => t.style.display !== "none").length;
+  contador.textContent = `Mostrando ${visibles} tarjeta(s)`;
+}
+
+actualizarContador();

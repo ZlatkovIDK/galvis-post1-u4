@@ -1,0 +1,263 @@
+/* --- Variables globales --- */
+:root {
+  --fondo: #f4f1eb;
+  --texto: #1a1a2e;
+  --gris: #6b6b7b;
+  --borde: #ddd8cc;
+  --blanco: #ffffff;
+ 
+  /* Colores por categoría */
+  --tecnologia: #3a86ff;
+  --ciencia:    #06d6a0;
+  --arte:       #ff6b6b;
+ 
+  --radio: 12px;
+  --sombra: 0 4px 20px rgba(0,0,0,0.08);
+}
+ 
+/* --- Reset básico --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  font-family: 'Georgia', serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+ 
+/* --- Header --- */
+header {
+  background-color: var(--texto);
+  color: var(--blanco);
+  text-align: center;
+  padding: 40px 20px 30px;
+  letter-spacing: -0.5px;
+}
+ 
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+ 
+.subtitulo {
+  font-size: 0.9rem;
+  opacity: 0.55;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+ 
+/* --- Sección de controles (formulario) --- */
+#controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 28px 20px;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+}
+ 
+#controles input,
+#controles select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--fondo);
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 180px;
+}
+ 
+#controles input:focus,
+#controles select:focus {
+  border-color: var(--texto);
+}
+ 
+#btn-agregar {
+  padding: 10px 22px;
+  background-color: var(--texto);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radio);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+ 
+#btn-agregar:hover {
+  background-color: #3a86ff;
+  transform: translateY(-1px);
+}
+ 
+#btn-agregar:active {
+  transform: translateY(0);
+}
+ 
+/* --- Sección de filtros --- */
+#filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--borde);
+  background: var(--blanco);
+}
+ 
+.btn-filtro {
+  padding: 7px 18px;
+  border: 1.5px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--gris);
+  transition: all 0.2s;
+}
+ 
+.btn-filtro:hover {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+ 
+/* Botón activo */
+.btn-filtro.activo {
+  background-color: var(--texto);
+  color: var(--blanco);
+  border-color: var(--texto);
+}
+ 
+/* --- Contador --- */
+#contador {
+  text-align: center;
+  padding: 12px;
+  font-size: 0.85rem;
+  color: var(--gris);
+  font-style: italic;
+}
+ 
+/* --- Galería --- */
+#galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 30px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+ 
+/* Mensaje cuando está vacía */
+.mensaje-vacio {
+  grid-column: 1 / -1;       /* ocupa todo el ancho del grid */
+  text-align: center;
+  color: var(--gris);
+  font-style: italic;
+  padding: 60px 20px;
+  font-size: 1rem;
+  border: 2px dashed var(--borde);
+  border-radius: var(--radio);
+}
+ 
+/* --- Tarjetas --- */
+.tarjeta {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 22px 20px 18px;
+  position: relative;
+  border-top: 4px solid var(--borde);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Animación de entrada */
+  animation: entrar 0.3s ease;
+}
+ 
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* Color de acento según categoría */
+.tarjeta.categoria-tecnologia { border-top-color: var(--tecnologia); }
+.tarjeta.categoria-ciencia    { border-top-color: var(--ciencia); }
+.tarjeta.categoria-arte       { border-top-color: var(--arte); }
+ 
+/* Badge de categoría */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  width: fit-content;
+  font-family: 'Courier New', monospace;
+}
+ 
+.categoria-tecnologia .badge { background: #dceeff; color: var(--tecnologia); }
+.categoria-ciencia    .badge { background: #d0f9ee; color: #028a65; }
+.categoria-arte       .badge { background: #ffe0e0; color: #c0392b; }
+ 
+/* Título de la tarjeta */
+.tarjeta h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--texto);
+}
+ 
+/* Descripción */
+.tarjeta p {
+  font-size: 0.88rem;
+  color: var(--gris);
+  line-height: 1.6;
+  flex: 1;
+}
+ 
+/* Botón eliminar */
+.btn-eliminar {
+  align-self: flex-end;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--gris);
+  transition: all 0.2s;
+}
+ 
+.btn-eliminar:hover {
+  border-color: var(--arte);
+  color: var(--arte);
+  background: #ffe0e0;
+}
+ 
+/* --- Tarjetas ocultas (filtro) --- */
+.oculta {
+  display: none;
+}
+ 
+/* --- Responsive --- */
+@media (max-width: 500px) {
+  header h1 { font-size: 1.6rem; }
+  #controles { flex-direction: column; align-items: stretch; }
+  #controles input,
+  #controles select,
+  #btn-agregar { min-width: unset; width: 100%; }
+}
